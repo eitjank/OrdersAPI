@@ -1,0 +1,245 @@
+@baseUrl = http://localhost:5286/api
+@contentType = application/json
+
+### Health Check (if you have one)
+GET {{baseUrl}}
+
+###############################################
+# PRODUCTS
+###############################################
+
+### Create Product 1
+POST {{baseUrl}}/Product
+Content-Type: {{contentType}}
+
+{
+  "name": "Laptop",
+  "price": 999.99
+}
+
+### Create Product 2
+POST {{baseUrl}}/Product
+Content-Type: {{contentType}}
+
+{
+  "name": "Mouse",
+  "price": 29.99
+}
+
+### Create Product 3
+POST {{baseUrl}}/Product
+Content-Type: {{contentType}}
+
+{
+  "name": "Keyboard",
+  "price": 79.99
+}
+
+### Get All Products
+GET {{baseUrl}}/Product
+
+### Get Product by ID
+GET {{baseUrl}}/Product/1
+
+### Delete Product
+DELETE {{baseUrl}}/Product/1
+
+### Create Product - Invalid (missing name)
+POST {{baseUrl}}/Product
+Content-Type: {{contentType}}
+
+{
+  "name": "",
+  "price": 10.00
+}
+
+### Create Product - Invalid (negative price)
+POST {{baseUrl}}/Product
+Content-Type: {{contentType}}
+
+{
+  "name": "Invalid Product",
+  "price": -5.00
+}
+
+###############################################
+# ORDERS
+###############################################
+
+### Create Order - Valid
+POST {{baseUrl}}/Orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "John Doe",
+  "items": [
+    {
+      "productId": 3,
+      "quantity": 2
+    },
+    {
+      "productId": 2,
+      "quantity": 1
+    }
+  ]
+}
+
+### Create Order - Multiple items including duplicates
+POST {{baseUrl}}/Orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Smith",
+  "items": [
+    {
+      "productId": 2,
+      "quantity": 1
+    },
+    {
+      "productId": 2,
+      "quantity": 3
+    },
+    {
+      "productId": 3,
+      "quantity": 2
+    }
+  ]
+}
+
+### Get All Orders
+GET {{baseUrl}}/Orders
+
+### Get Order by ID
+GET {{baseUrl}}/Orders/1
+
+### Create Order - Invalid (empty customer name)
+POST {{baseUrl}}/Orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 1
+    }
+  ]
+}
+
+### Create Order - Invalid (no items)
+POST {{baseUrl}}/Orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Test Customer",
+  "items": []
+}
+
+### Create Order - Invalid (invalid product ID)
+POST {{baseUrl}}/Orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Test Customer",
+  "items": [
+    {
+      "productId": 999,
+      "quantity": 1
+    }
+  ]
+}
+
+### Create Order - Invalid (zero quantity)
+POST {{baseUrl}}/Orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Test Customer",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 0
+    }
+  ]
+}
+
+### Create Order - Invalid (negative quantity)
+POST {{baseUrl}}/Orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Test Customer",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": -5
+    }
+  ]
+}
+
+### Get Non-existent Order
+GET {{baseUrl}}/Orders/999
+
+###############################################
+# WORKFLOW TEST SCENARIO
+###############################################
+
+### Step 1: Create Products for Testing
+POST {{baseUrl}}/Product
+Content-Type: {{contentType}}
+
+{
+  "name": "Monitor",
+  "price": 299.99
+}
+
+###
+
+POST {{baseUrl}}/Product
+Content-Type: {{contentType}}
+
+{
+  "name": "Webcam",
+  "price": 89.99
+}
+
+###
+
+POST {{baseUrl}}/Product
+Content-Type: {{contentType}}
+
+{
+  "name": "Headset",
+  "price": 149.99
+}
+
+### Step 2: Verify Products Created
+GET {{baseUrl}}/Product
+
+### Step 3: Create Order with Multiple Products
+POST {{baseUrl}}/Orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Alice Johnson",
+  "items": [
+    {
+      "productId": 4,
+      "quantity": 1
+    },
+    {
+      "productId": 5,
+      "quantity": 2
+    },
+    {
+      "productId": 6,
+      "quantity": 1
+    }
+  ]
+}
+
+### Step 4: Get All Orders to Verify
+GET {{baseUrl}}/Orders
+
+### Step 5: Get Specific Order Details
+GET {{baseUrl}}/Orders/2
